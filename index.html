@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aswanthamudan S | Aspiring Software Engineer</title>
+    <meta
+      name="description"
+      content="Explore the portfolio of Aswanthamudan S, a Computer Science and Engineering student passionate about software development, web technologies, artificial intelligence and problem solving."
+    />
+    <meta name="author" content="Aswanthamudan S" />
+    <meta name="theme-color" content="#FAF8F3" />
+    <meta property="og:title" content="Aswanthamudan S | Aspiring Software Engineer" />
+    <meta
+      property="og:description"
+      content="Explore the portfolio of Aswanthamudan S, a Computer Science and Engineering student passionate about software development, web technologies, artificial intelligence and problem solving."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Aswanthamudan S | Aspiring Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Explore the portfolio of Aswanthamudan S, a Computer Science and Engineering student passionate about software development, web technologies, artificial intelligence and problem solving."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Google Fonts: Space Grotesk (headings) & Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Devicon stylesheet for Phase 3 technology showcase logos -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+
+    <!-- Initialize theme before first visible render to prevent flash (defaults to light) -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('aswanth-theme');
+          var theme = stored === 'light' || stored === 'dark' ? stored : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) {
+            meta.setAttribute('content', theme === 'dark' ? '#100F0D' : '#FAF8F3');
+          }
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+          document.documentElement.style.colorScheme = 'light';
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

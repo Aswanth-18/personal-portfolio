@@ -1,0 +1,236 @@
+/* ============================================================================
+ * GPU-Composited Animations & Keyframes
+ * Animates transform and opacity only for smooth 60fps performance.
+ * ============================================================================ */
+
+@keyframes aurora-drift-one {
+  0% {
+    transform: translate3d(-10%, -6%, 0) rotate(-14deg) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(12%, 10%, 0) rotate(-6deg) scale(1.14);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(-10%, -6%, 0) rotate(-14deg) scale(1);
+    opacity: 0.78;
+  }
+}
+
+@keyframes aurora-drift-two {
+  0% {
+    transform: translate3d(10%, 8%, 0) rotate(10deg) scale(1.04);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-12%, -10%, 0) rotate(2deg) scale(1.16);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(10%, 8%, 0) rotate(10deg) scale(1.04);
+    opacity: 0.72;
+  }
+}
+
+@keyframes aurora-drift-three {
+  0% {
+    transform: translate3d(-8%, 12%, 0) rotate(18deg) scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(9%, -8%, 0) rotate(8deg) scale(1.14);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(-8%, 12%, 0) rotate(18deg) scale(0.96);
+    opacity: 0.65;
+  }
+}
+
+@keyframes aurora-hero-pulse {
+  0%,
+  100% {
+    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-50%, -2%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
+@keyframes scroll-cue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateY(7px);
+    opacity: 1;
+  }
+}
+
+@keyframes halo-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(0.98);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes portrait-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+@keyframes tagline-word-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.82;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes foundation-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.aurora-blob-one {
+  animation: aurora-drift-one 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-blob-two {
+  animation: aurora-drift-two 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-blob-three {
+  animation: aurora-drift-three 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.aurora-hero-canopy {
+  animation: aurora-hero-pulse 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.scroll-cue-anim {
+  animation: scroll-cue 2.2s ease-in-out infinite;
+}
+
+.halo-breathe-anim {
+  animation: halo-breathe 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.portrait-float-anim {
+  animation: portrait-float 6.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.tagline-word-anim {
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  animation: tagline-word-rise 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+.tagline-word-1 {
+  animation-delay: 550ms;
+}
+
+.tagline-word-2 {
+  animation-delay: 900ms;
+}
+
+.tagline-word-3 {
+  animation-delay: 1250ms;
+}
+
+.orbit-outer-spin {
+  animation: orbit-spin 14s linear infinite;
+  will-change: transform;
+}
+
+.orbit-inner-breathe {
+  animation: orbit-breathe 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.foundation-dot-pulse {
+  animation: foundation-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora-blob-one,
+  .aurora-blob-two,
+  .aurora-blob-three,
+  .aurora-hero-canopy,
+  .scroll-cue-anim,
+  .halo-breathe-anim,
+  .portrait-float-anim,
+  .tagline-word-anim,
+  .orbit-outer-spin,
+  .orbit-inner-breathe,
+  .foundation-dot-pulse {
+    animation: none !important;
+  }
+
+  .tagline-word-anim {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
